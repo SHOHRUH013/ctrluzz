@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ctrl.uz — Admin panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#070a08;--panel:#10161a;--line:#1b2620;--text:#eafff2;--muted:#7d8a82;--neon:#00ff66;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:radial-gradient(900px 600px at 50% 0%,#0d1512,var(--bg));color:var(--text);
+    font-family:'Sora',system-ui,sans-serif;min-height:100vh;padding:24px;}
+  .wrap{max-width:680px;margin:0 auto;}
+  h1{font-family:'Pixelify Sans',monospace;font-size:28px;text-align:center;margin-bottom:4px;}
+  h1 b{color:var(--neon);}
+  .sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:24px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;}
+  input,select,textarea{width:100%;padding:11px 13px;background:#0c1013;border:1px solid var(--line);border-radius:10px;
+    color:var(--text);font-size:15px;font-family:inherit;outline:none;}
+  input:focus,select:focus,textarea:focus{border-color:var(--neon);}
+  textarea{resize:vertical;min-height:64px;}
+  .btn{width:100%;padding:13px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;
+    background:var(--neon);color:#070a08;margin-top:18px;font-family:inherit;}
+  .btn:active{transform:scale(.99);}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);}
+  .row2{display:flex;gap:12px;}.row2>div{flex:1;}
+  .msg{font-size:13px;margin-top:12px;text-align:center;min-height:18px;}
+  .ok{color:var(--neon);}.err{color:#ff5d5d;}
+  .hide{display:none;}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+  .top .who{font-size:13px;color:var(--muted);}
+  .logout{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;}
+  .plist{margin-top:8px;}
+  .pitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);}
+  .pitem b{font-family:'Pixelify Sans',monospace;font-size:15px;}
+  .pitem small{color:var(--muted);}
+  .del{background:none;border:1px solid #3a2020;color:#ff6b6b;border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer;}
+  .warn{background:rgba(255,180,0,.08);border:1px solid rgba(255,180,0,.3);color:#ffcf66;border-radius:12px;padding:14px;font-size:13px;line-height:1.6;}
+  a{color:var(--neon);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ctrl<b>.uz</b> — admin</h1>
+  <div class="sub">Loyihalarni qo'shish va boshqarish</div>
+
+  <div id="needConfig" class="card hide">
+    <div class="warn">⚠️ Firebase hali sozlanmagan. <b>firebase-init.js</b> faylida config'ni to'ldiring (yoki Shokhruh'ga config'ni yuboring — u to'ldiradi). Keyin bu sahifa ishlaydi.</div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginCard" class="card hide">
+    <label>Email</label>
+    <input id="email" type="email" placeholder="admin email">
+    <label>Parol</label>
+    <input id="pass" type="password" placeholder="parol">
+    <button class="btn" id="loginBtn">Kirish</button>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <!-- PANEL -->
+  <div id="panel" class="hide">
+    <div class="card">
+      <div class="top"><span class="who" id="who"></span><button class="logout" id="logout">Chiqish</button></div>
+      <label>Loyiha nomi</label>
+      <input id="f-title" placeholder="Masalan: Uy xarajatlari hisoblagich">
+      <div class="row2">
+        <div>
+          <label>Turi (kategoriya)</label>
+          <select id="f-cat">
+            <option value="hisoblagich">Hisoblagich</option>
+            <option value="bot">Telegram bot</option>
+            <option value="sayt">Veb sayt / ilova</option>
+            <option value="avtomatlashtirish">Avtomatlashtirish</option>
+            <option value="goya">G'oya</option>
+            <option value="darslik">Darslik</option>
+          </select>
+        </div>
+        <div>
+          <label>Soha / yo'nalish</label>
+          <input id="f-field" placeholder="Masalan: Moliya / maishiy">
+        </div>
+      </div>
+      <label>Texnologiya</label>
+      <input id="f-tech" placeholder="Masalan: HTML · JS · PWA">
+      <label>Tavsif (qulayligi, nima qiladi)</label>
+      <textarea id="f-desc" placeholder="Loyiha nima qiladi va qanday foyda beradi..."></textarea>
+      <label>Havola (ixtiyoriy — ochish tugmasi uchun)</label>
+      <input id="f-link" placeholder="https://...">
+      <label>Suratlar (har qatorga bitta havola)</label>
+      <textarea id="f-images" placeholder="https://.../1.jpg&#10;https://.../2.jpg"></textarea>
+      <button class="btn" id="addBtn">＋ Loyihani qo'shish</button>
+      <div class="msg" id="addMsg"></div>
+    </div>
+
+    <div class="card">
+      <b style="font-family:'Pixelify Sans',monospace;">Mavjud loyihalar</b>
+      <div class="plist" id="plist"></div>
+    </div>
+  </div>
+
+  <div class="sub" style="margin-top:20px;"><a href="index.html">← Saytga qaytish</a></div>
+</div>
+
+<script type="module">
+import { configured, db, auth, collection, getDocs, addDoc, deleteDoc, doc, query, orderBy,
+  signInWithEmailAndPassword, onAuthStateChanged, signOut } from "./firebase-init.js";
+
+const $=id=>document.getElementById(id);
+const show=(el,on)=>el.classList.toggle('hide',!on);
+
+if(!configured){ show($('needConfig'),true); }
+else{
+  onAuthStateChanged(auth, user=>{
+    show($('loginCard'), !user);
+    show($('panel'), !!user);
+    if(user){ $('who').textContent=user.email; loadList(); }
+  });
+
+  $('loginBtn').onclick=async()=>{
+    $('loginMsg').textContent=''; $('loginMsg').className='msg';
+    try{ await signInWithEmailAndPassword(auth,$('email').value.trim(),$('pass').value); }
+    catch(e){ $('loginMsg').textContent="Kirish xatosi: "+e.code; $('loginMsg').className='msg err'; }
+  };
+  $('logout').onclick=()=>signOut(auth);
+
+  $('addBtn').onclick=async()=>{
+    const t=$('f-title').value.trim();
+    if(!t){ msg($('addMsg'),"Nom kiriting",false); return; }
+    const images=$('f-images').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    try{
+      await addDoc(collection(db,'projects'),{
+        title:t, cat:$('f-cat').value, field:$('f-field').value.trim(),
+        tech:$('f-tech').value.trim(), desc:$('f-desc').value.trim(),
+        link:$('f-link').value.trim()||'#', images, created:Date.now()
+      });
+      msg($('addMsg'),"✓ Qo'shildi! Saytda ko'rinadi.",true);
+      ['f-title','f-field','f-tech','f-desc','f-link','f-images'].forEach(id=>$(id).value='');
+      loadList();
+    }catch(e){ msg($('addMsg'),"Xato: "+e.code,false); }
+  };
+
+  async function loadList(){
+    const snap=await getDocs(query(collection(db,'projects'),orderBy('created','desc')));
+    if(snap.empty){ $('plist').innerHTML='<div class="sub">Hali loyiha yo\'q</div>'; return; }
+    $('plist').innerHTML='';
+    snap.forEach(d=>{
+      const p=d.data();
+      const row=document.createElement('div');row.className='pitem';
+      row.innerHTML='<div><b>'+p.title+'</b><br><small>'+p.cat+' · '+(p.field||'')+'</small></div>';
+      const del=document.createElement('button');del.className='del';del.textContent='O\'chirish';
+      del.onclick=async()=>{ if(confirm('O\'chirilsinmi?')){ await deleteDoc(doc(db,'projects',d.id)); loadList(); } };
+      row.appendChild(del); $('plist').appendChild(row);
+    });
+  }
+  function msg(el,txt,ok){ el.textContent=txt; el.className='msg '+(ok?'ok':'err'); }
+}
+</script>
+</body>
+</html>

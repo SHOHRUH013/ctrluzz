@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ctrl.uz — Qiyinni oson qilamiz</title>
+<meta name="description" content="ctrl.uz — har kuni hayotni osonlashtiradigan foydali vositalar, ilovalar va g'oyalar.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070a08; --panel:#10161a; --line:#1b2620;
+    --text:#eafff2; --muted:#7d8a82;
+    --neon:#00ff66; --neon-soft:rgba(0,255,102,.5);
+    --cap1:#313a40; --cap2:#1b2125; --cap3:#0f1417;
+    --tg:#2aabee;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Sora',system-ui,sans-serif;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  .display{font-family:'Pixelify Sans',monospace;}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:16px 26px;backdrop-filter:blur(10px);background:rgba(7,10,8,.4);border-bottom:1px solid transparent;transition:.3s;}
+  nav.scrolled{border-bottom-color:var(--line);background:rgba(7,10,8,.85);}
+  .nav-name{font-family:'Pixelify Sans',monospace;font-weight:700;font-size:20px;transition:opacity .3s;}
+  nav.scrolled .nav-name{opacity:0;position:absolute;}
+  .nav-name b{color:var(--neon);}
+  .mini-logo{display:flex;align-items:center;gap:1px;position:relative;font-family:'Pixelify Sans',monospace;
+    font-size:18px;font-weight:700;padding:8px 13px;border-radius:9px;background:linear-gradient(150deg,var(--cap1),var(--cap3));
+    box-shadow:inset 0 2px 1px rgba(255,255,255,.12),.06rem .06rem 0 #0b0f0c,.12rem .12rem 0 #0a0e0b,.18rem .18rem 0 #080c09,.24rem .24rem 0 #060a07,.3rem .3rem .7rem rgba(0,0,0,.6);
+    opacity:0;transform:translateY(-6px);transition:opacity .35s, transform .35s;}
+  nav.scrolled .mini-logo{opacity:1;transform:translateY(0);}
+  .mini-logo .c{color:var(--text);} .mini-logo .u{color:var(--neon);text-shadow:0 0 8px var(--neon);}
+  .nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted);}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{font-size:13px;font-weight:600;padding:9px 16px;border:1px solid var(--neon);border-radius:999px;color:var(--neon);transition:.2s;}
+  .nav-cta:hover{background:var(--neon);color:#070a08;}
+  @media(max-width:720px){.nav-links{display:none;}}
+
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 40px;overflow:hidden;}
+  .grid-bg{position:absolute;inset:0;z-index:0;opacity:.22;background-image:linear-gradient(#0d2b1d 1px,transparent 1px),linear-gradient(90deg,#0d2b1d 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(circle at 50% 38%,#000,transparent 72%);mask-image:radial-gradient(circle at 50% 38%,#000,transparent 72%);}
+  .hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(700px 460px at 50% 36%,rgba(0,255,102,.10),transparent 60%);}
+  .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;}
+  .badge{display:inline-block;font-family:'Pixelify Sans',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--neon);border:1px solid var(--line);border-radius:999px;padding:7px 16px;margin-bottom:6px;}
+
+  .kbstage{position:relative;height:24rem;display:flex;align-items:center;justify-content:center;width:100%;transform:scale(1.15);perspective:200rem;}
+  .keyboard{transform:rotateX(58deg) rotateZ(45deg);transform-style:preserve-3d;background:linear-gradient(145deg,#161c20,#0c1013);border-radius:1.6rem;padding:1.3rem;display:flex;gap:1.1rem;box-shadow:inset .55rem .55rem 0 .2rem #222b30, inset -.8rem -.8rem .8rem -.3rem #000, 5rem 7rem 3rem rgba(0,0,0,.5);}
+  .row{display:flex;gap:1.1rem;}
+  .row[hidden]{display:none;}
+  .key{position:relative;width:4rem;height:4rem;border-radius:.85rem;cursor:pointer;user-select:none;background:linear-gradient(150deg,var(--cap1) 0%,var(--cap2) 52%,var(--cap3) 100%);
+    box-shadow:inset 0 .22rem .18rem rgba(255,255,255,.12),inset 0 -.4rem .55rem rgba(0,0,0,.5),.06rem .06rem 0 #0c110d,.12rem .12rem 0 #0b0f0c,.18rem .18rem 0 #0a0e0b,.24rem .24rem 0 #090d0a,.30rem .30rem 0 #080c09,.36rem .36rem 0 #070b08,.42rem .42rem 0 #060a07,.48rem .48rem 0 #050906,.54rem .54rem 0 #040805,.6rem .6rem 1.3rem rgba(0,0,0,.55);
+    transition:transform .1s ease-out, box-shadow .1s ease-out;}
+  .key.active{transform:translate(.34rem,.34rem);box-shadow:inset 0 .22rem .18rem rgba(255,255,255,.12),inset 0 -.4rem .55rem rgba(0,0,0,.5),.05rem .05rem 0 #0c110d,.1rem .1rem 0 #0a0e0b,.15rem .15rem 0 #080c09,.2rem .2rem 0 #060a07,.26rem .26rem 1rem rgba(0,0,0,.5);}
+  .key .char{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;font-family:'Pixelify Sans',monospace;font-size:2.4rem;font-weight:700;color:#dfeee7;text-shadow:0 .12rem 0 #000,0 0 .5rem rgba(223,238,231,.2);transition:color .12s,text-shadow .12s;}
+  .key.active .char{color:var(--neon);text-shadow:0 .12rem 0 #000,0 0 1rem var(--neon),0 0 2rem var(--neon-soft);}
+  .key .glow{position:absolute;z-index:2;left:28%;right:28%;bottom:.62rem;height:.24rem;border-radius:.3rem;background:var(--neon);box-shadow:0 0 .5rem var(--neon),0 0 1rem var(--neon-soft);opacity:.85;}
+  .key.span{width:9rem;}
+  .key.uz .char{font-size:1.7rem;color:var(--neon);text-shadow:0 .12rem 0 #000,0 0 1rem var(--neon),0 0 2rem var(--neon-soft);}
+  .key.merged{width:16rem;}
+  .key.merged .char{font-size:2rem;}
+  .key.merged .char .c{color:#dfeee7;text-shadow:0 .12rem 0 #000,0 0 .5rem rgba(223,238,231,.2);}
+  .key.merged .char .u{color:var(--neon);text-shadow:0 .12rem 0 #000,0 0 1rem var(--neon),0 0 2rem var(--neon-soft);}
+  #rowSplit{transition:gap .35s cubic-bezier(.22,1,.36,1), opacity .3s, transform .35s cubic-bezier(.22,1,.36,1);}
+  #rowSplit.collapsing{gap:0;opacity:0;transform:scale(.9);}
+  @keyframes mergeIn{0%{opacity:0;transform:scale(.84);}55%{opacity:1;transform:translate(.34rem,.34rem) scale(1.0);}100%{opacity:1;transform:none;}}
+  .key.merged.appear{animation:mergeIn .5s ease;}
+
+  .hero h1{font-family:'Pixelify Sans',monospace;font-size:clamp(34px,8vw,76px);line-height:.95;font-weight:700;letter-spacing:-1px;margin-top:6px;}
+  .hero h1 .glow-t{color:var(--neon);text-shadow:0 0 30px var(--neon-soft);}
+  .hero p{max-width:520px;margin:22px auto 0;color:var(--muted);font-size:clamp(15px,2.2vw,18px);line-height:1.6;}
+  .hero-btns{margin-top:30px;display:flex;gap:13px;justify-content:center;flex-wrap:wrap;}
+  .btn{padding:13px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s;border:1px solid transparent;cursor:pointer;}
+  .btn-primary{background:var(--neon);color:#070a08;}
+  .btn-primary:hover{box-shadow:0 0 26px var(--neon-soft);transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--line);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--neon);color:var(--neon);}
+  .kbtip{margin-top:18px;font-family:'Pixelify Sans',monospace;font-size:12px;letter-spacing:1px;color:var(--muted);}
+  .kbtip b{color:var(--neon);}
+
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;background:var(--panel);}
+  .marquee div{display:inline-block;animation:scroll 22s linear infinite;}
+  .marquee span{font-family:'Pixelify Sans',monospace;font-size:24px;font-weight:700;margin:0 24px;color:var(--muted);text-transform:uppercase;}
+  .marquee span b{color:var(--neon);}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  section{padding:90px 24px;max-width:1080px;margin:0 auto;}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s;}
+  .reveal.in{opacity:1;transform:none;}
+  .eyebrow{font-family:'Pixelify Sans',monospace;color:var(--neon);font-size:13px;letter-spacing:3px;text-transform:uppercase;}
+  .sec-title{font-family:'Pixelify Sans',monospace;font-size:clamp(28px,6vw,50px);font-weight:700;letter-spacing:-1px;margin:12px 0 16px;}
+  .sec-lead{color:var(--muted);max-width:600px;font-size:17px;line-height:1.6;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.3s;cursor:pointer;}
+  .card:hover{transform:translateY(-6px);border-color:var(--neon);}
+  .card .ico{font-size:28px;margin-bottom:14px;}
+  .card h3{font-family:'Pixelify Sans',monospace;font-size:19px;margin-bottom:8px;}
+  .card p{color:var(--muted);font-size:14px;line-height:1.6;}
+  .card .see{margin-top:14px;font-size:13px;color:var(--neon);font-weight:600;}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin-top:48px;text-align:center;}
+  .stat .num{font-family:'Pixelify Sans',monospace;font-size:clamp(36px,8vw,60px);font-weight:700;color:var(--neon);line-height:1;}
+  .stat .lbl{color:var(--muted);font-size:13px;margin-top:8px;text-transform:uppercase;letter-spacing:1px;}
+
+  /* ===== GALEREYA ===== */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px;}
+  .filters button{font-family:'Pixelify Sans',monospace;font-size:13px;letter-spacing:.5px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.2s;}
+  .filters button:hover{color:var(--text);border-color:var(--neon);}
+  .filters button.on{background:var(--neon);color:#070a08;border-color:var(--neon);}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;margin-top:30px;}
+  .proj{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.3s;}
+  .proj:hover{border-color:var(--neon);transform:translateY(-4px);}
+  .slider{position:relative;aspect-ratio:16/10;background:#0c1013;overflow:hidden;}
+  .slides{display:flex;height:100%;transition:transform .4s cubic-bezier(.22,1,.36,1);}
+  .slide{min-width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    background-size:cover;background-position:center;font-family:'Pixelify Sans',monospace;color:#33403a;font-size:14px;}
+  .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:6px;justify-content:center;z-index:2;}
+  .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:.2s;}
+  .dots i.on{background:var(--neon);box-shadow:0 0 6px var(--neon);}
+  .nav-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:30px;height:30px;border-radius:50%;
+    background:rgba(7,10,8,.6);color:#fff;border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;opacity:0;transition:.2s;}
+  .slider:hover .nav-arrow{opacity:1;}
+  .nav-arrow.prev{left:8px;} .nav-arrow.next{right:8px;}
+  .proj-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .proj-body h3{font-family:'Pixelify Sans',monospace;font-size:19px;}
+  .proj-tags{display:flex;gap:6px;flex-wrap:wrap;}
+  .tag{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(0,255,102,.10);color:var(--neon);border:1px solid rgba(0,255,102,.25);font-weight:600;}
+  .tag.field{background:rgba(42,171,238,.10);color:var(--tg);border-color:rgba(42,171,238,.3);}
+  .proj-desc{color:var(--muted);font-size:14px;line-height:1.6;flex:1;}
+  .proj-actions{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;}
+  .mini-btn{font-size:13px;font-weight:600;padding:9px 14px;border-radius:10px;transition:.2s;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;}
+  .mini-btn.open{background:var(--neon);color:#070a08;}
+  .mini-btn.open:hover{box-shadow:0 0 18px var(--neon-soft);}
+  .mini-btn.contact{border-color:var(--tg);color:var(--tg);}
+  .mini-btn.contact:hover{background:var(--tg);color:#fff;}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px;font-family:'Pixelify Sans',monospace;}
+
+  /* ===== SOCIAL ===== */
+  .social-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:40px;}
+  .social-card{position:relative;border-radius:22px;padding:30px;border:1px solid var(--line);overflow:hidden;transition:.3s;display:flex;flex-direction:column;gap:14px;}
+  .social-card:hover{transform:translateY(-5px);}
+  .social-card .sico{font-size:34px;}
+  .social-card h3{font-family:'Pixelify Sans',monospace;font-size:22px;}
+  .social-card p{color:var(--muted);font-size:14px;line-height:1.6;flex:1;}
+  .social-card .go{font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;}
+  .tg-card{background:linear-gradient(150deg,rgba(42,171,238,.14),rgba(42,171,238,.03));}
+  .tg-card:hover{border-color:var(--tg);box-shadow:0 0 30px rgba(42,171,238,.18);}
+  .tg-card .sico,.tg-card .go{color:var(--tg);}
+  .ig-card{background:linear-gradient(150deg,rgba(225,48,108,.14),rgba(253,175,69,.05));}
+  .ig-card:hover{border-color:#e1306c;box-shadow:0 0 30px rgba(225,48,108,.16);}
+  .ig-card .sico,.ig-card .go{color:#e1306c;}
+
+  .cta-band{text-align:center;padding:84px 24px;margin:0 24px;border-radius:26px;background:linear-gradient(135deg,rgba(0,255,102,.10),rgba(0,255,102,.03));border:1px solid var(--line);}
+  .cta-band h2{font-family:'Pixelify Sans',monospace;font-size:clamp(26px,6vw,46px);font-weight:700;}
+  .cta-band p{color:var(--muted);margin:14px auto 26px;max-width:460px;}
+  footer{padding:56px 24px 40px;border-top:1px solid var(--line);text-align:center;color:var(--muted);}
+  .socials{display:flex;gap:16px;justify-content:center;margin:20px 0;flex-wrap:wrap;}
+  .socials a{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:8px 18px;transition:.2s;}
+  .socials a:hover{color:var(--neon);border-color:var(--neon);}
+
+  @media(max-width:640px){
+    .keyboard{gap:.8rem;padding:1rem;}
+    .key{width:3rem;height:3rem;border-radius:.7rem;} .key .char{font-size:1.8rem;}
+    .key.span{width:6.6rem;} .key.uz .char{font-size:1.3rem;}
+    .key.merged{width:12rem;} .key.merged .char{font-size:1.5rem;}
+    .key .glow{bottom:.46rem;}
+    .kbstage{height:16rem;transform:scale(.95);}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="nav-name">ctrl<b>.uz</b></span>
+    <div class="mini-logo"><span class="c">ctrl</span><span class="u">.uz</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#tools">Vositalar</a>
+    <a href="#galereya">Loyihalar</a>
+    <a href="#social">Ijtimoiy tarmoq</a>
+  </div>
+  <a href="https://t.me/ctrluzz" target="_blank" class="nav-cta">Telegram obuna</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-inner">
+    <span class="badge">Har kuni · bitta foydali narsa</span>
+    <div class="kbstage">
+      <div class="keyboard" id="keyboard">
+        <div class="row" id="rowSplit">
+          <div class="key" data-key="c"><span class="glow"></span><span class="char">C</span></div>
+          <div class="key" data-key="t"><span class="glow"></span><span class="char">T</span></div>
+          <div class="key" data-key="r"><span class="glow"></span><span class="char">R</span></div>
+          <div class="key" data-key="l"><span class="glow"></span><span class="char">L</span></div>
+          <div class="key span uz" data-key="enter"><span class="glow"></span><span class="char">.uz</span></div>
+        </div>
+        <div class="row" id="rowMerged" hidden>
+          <div class="key span merged" data-key="enter"><span class="glow"></span><span class="char"><span class="c">ctrl</span><span class="u">.uz</span></span></div>
+        </div>
+      </div>
+    </div>
+    <h1>QIYINNI <span class="glow-t">OSON</span> QILAMIZ</h1>
+    <p>ctrl.uz — kundalik hayotni osonlashtiradigan ilovalar, vositalar va g'oyalar markazi. Texnologiyani hamma uchun tushunarli qilamiz.</p>
+    <div class="hero-btns">
+      <a href="https://t.me/ctrluzz" target="_blank" class="btn btn-primary">Telegram kanal</a>
+      <a href="#galereya" class="btn btn-ghost">Loyihalarni ko'rish</a>
+    </div>
+    <div class="kbtip">harflarni bos · <b>Enter</b> = birlashtir</div>
+  </div>
+</header>
+
+<div class="marquee"><div>
+  <span>BOTLAR <b>•</b></span><span>VEB SAYTLAR <b>•</b></span><span>KALKULYATORLAR <b>•</b></span><span>AVTOMATLASHTIRISH <b>•</b></span><span>G'OYALAR <b>•</b></span>
+  <span>BOTLAR <b>•</b></span><span>VEB SAYTLAR <b>•</b></span><span>KALKULYATORLAR <b>•</b></span><span>AVTOMATLASHTIRISH <b>•</b></span><span>G'OYALAR <b>•</b></span>
+</div></div>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="reveal">
+    <div class="eyebrow">Vositalar</div>
+    <h2 class="sec-title">Nima yasaymiz</h2>
+    <p class="sec-lead">Kartani bosing — o'sha turdagi tayyor loyihalarimiz galereyasini ko'rasiz.</p>
+  </div>
+  <div class="cards">
+    <div class="card reveal" data-cat="hisoblagich"><div class="ico">🧮</div><h3>Hisoblagichlar</h3><p>Kommunal, byudjet, ijara — bir necha bosishda hisoblang.</p><div class="see">Loyihalarni ko'rish →</div></div>
+    <div class="card reveal" data-cat="bot"><div class="ico">🤖</div><h3>Telegram botlar</h3><p>Buyurtma, eslatma, yordam — avtomatlashtirilgan botlar.</p><div class="see">Loyihalarni ko'rish →</div></div>
+    <div class="card reveal" data-cat="sayt"><div class="ico">🌐</div><h3>Veb ilovalar</h3><p>Telefonda ham ishlaydigan, o'rnatsa bo'ladigan mini-ilovalar.</p><div class="see">Loyihalarni ko'rish →</div></div>
+    <div class="card reveal" data-cat="avtomatlashtirish"><div class="ico">⚡</div><h3>Avtomatlashtirish</h3><p>Takrorlanadigan ishlarni avtomatga aylantiramiz.</p><div class="see">Loyihalarni ko'rish →</div></div>
+    <div class="card reveal" data-cat="goya"><div class="ico">💡</div><h3>G'oyalar</h3><p>Hayotni osonlashtiradigan kunlik maslahatlar.</p><div class="see">Loyihalarni ko'rish →</div></div>
+    <div class="card reveal" data-cat="darslik"><div class="ico">📚</div><h3>Darsliklar</h3><p>Texnologiyani o'rganish — oddiy tilda.</p><div class="see">Loyihalarni ko'rish →</div></div>
+  </div>
+</section>
+
+<!-- GALEREYA -->
+<section id="galereya">
+  <div class="reveal">
+    <div class="eyebrow">Loyihalar</div>
+    <h2 class="sec-title">Bizning ishlarimiz</h2>
+    <p class="sec-lead">Har bir loyiha — bir nechta surat, texnologiya, soha va qulayligi bilan. Yangilarini doim qo'shib boramiz.</p>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <div class="reveal">
+    <div class="eyebrow">Ijtimoiy tarmoq</div>
+    <h2 class="sec-title">Bizni kuzatib boring</h2>
+    <p class="sec-lead">Eng yangi loyihalar, maslahatlar va e'lonlar — avval ijtimoiy tarmoqlarda chiqadi.</p>
+  </div>
+  <div class="social-wrap reveal">
+    <a href="https://t.me/ctrluzz" target="_blank" class="social-card tg-card">
+      <div class="sico">✈️</div>
+      <h3>Telegram</h3>
+      <p>Asosiy kanalimiz — kunlik foydali vositalar, yangiliklar va to'g'ridan-to'g'ri aloqa.</p>
+      <span class="go">@ctrluzz →</span>
+    </a>
+    <a href="https://www.instagram.com/ctrl__uz?igsh=NG95NW94b3FlazJh" target="_blank" class="social-card ig-card">
+      <div class="sico">📸</div>
+      <h3>Instagram</h3>
+      <p>Loyihalar, jarayon va vizual kontent. Bizning ishlarni rasm va videoda kuzating.</p>
+      <span class="go">@ctrl__uz →</span>
+    </a>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<div class="cta-band reveal" id="aloqa">
+  <h2 class="display">Loyiha kerakmi? Bog'laning.</h2>
+  <p>Hisoblagich, bot yoki sayt — g'oyangizni aytsangiz, biz yasab beramiz. Telegram orqali yozing.</p>
+  <a href="https://t.me/ctrluzz" target="_blank" class="btn btn-primary">Telegram'da yozish</a>
+</div>
+
+<footer>
+  <div class="display" style="font-size:26px;">ctrl<b style="color:var(--neon);">.uz</b></div>
+  <div class="socials">
+    <a href="https://t.me/ctrluzz" target="_blank">Telegram</a>
+    <a href="https://www.instagram.com/ctrl__uz?igsh=NG95NW94b3FlazJh" target="_blank">Instagram</a>
+    <a href="mailto:shirinovshohruh03@gmail.com">Email</a>
+  </div>
+  <div style="font-size:13px;margin-top:16px;">© 2026 ctrl.uz · Qiyinni oson qilamiz</div>
+</footer>
+
+<script>
+  var TELEGRAM="https://t.me/ctrluzz";
+
+  /* ===== LOYIHALAR MA'LUMOTI =====
+     Firebase ulanганда bu massiv Firestore'dan keladi.
+     Hozircha bu yerga yangi loyiha qo'shsangiz — galereyada darrov chiqadi.
+     cat: hisoblagich | bot | sayt | avtomatlashtirish | goya | darslik       */
+  var PROJECTS=[
+    {title:"Uy xarajatlari hisoblagich", cat:"hisoblagich", tech:"HTML · JS · PWA", field:"Moliya / maishiy",
+     desc:"Oylik kommunal va uy xarajatlarini bir necha bosishda hisoblaydi. Telefonga ilova qilib o'rnatsa bo'ladi.",
+     link:"#", images:[]},
+    {title:"Buyurtma qabul bot", cat:"bot", tech:"Python · Telegram", field:"Savdo / xizmat",
+     desc:"Kafe va do'konlar uchun: mahsulot tanlash, savatcha va buyurtmani adminga yuborish — avtomatik.",
+     link:"#", images:[]},
+    {title:"Biznes landing sayt", cat:"sayt", tech:"HTML · CSS · JS", field:"Marketing",
+     desc:"Kichik biznes uchun bir sahifali zamonaviy sayt: xizmatlar, narx va bog'lanish tugmasi.",
+     link:"#", images:[]}
+  ];
+
+  var CATS=[
+    {id:"all",name:"Hammasi"},{id:"hisoblagich",name:"Hisoblagichlar"},{id:"bot",name:"Botlar"},
+    {id:"sayt",name:"Saytlar"},{id:"avtomatlashtirish",name:"Avtomatlashtirish"},{id:"goya",name:"G'oyalar"},{id:"darslik",name:"Darsliklar"}
+  ];
+  var current="all";
+
+  var gallery=document.getElementById('gallery'),filters=document.getElementById('filters');
+
+  CATS.forEach(function(c){
+    var b=document.createElement('button');b.textContent=c.name;b.dataset.id=c.id;
+    if(c.id==='all')b.classList.add('on');
+    b.onclick=function(){setFilter(c.id);};filters.appendChild(b);
+  });
+  function setFilter(id){current=id;
+    [].forEach.call(filters.children,function(b){b.classList.toggle('on',b.dataset.id===id);});
+    render();}
+
+  function slideHTML(p,idx){
+    if(!p.images||!p.images.length){
+      return '<div class="slide" style="background:linear-gradient(150deg,#11231a,#0c1013)">rasm tez orada</div>';
+    }
+    return p.images.map(function(src){
+      return '<div class="slide" style="background-image:url(\''+src+'\')"></div>';
+    }).join('');
+  }
+  function render(){
+    var list=PROJECTS.filter(function(p){return current==='all'||p.cat===current;});
+    if(!list.length){gallery.innerHTML='<div class="empty">Bu turda hozircha loyiha yo\'q — tez orada qo\'shamiz.</div>';return;}
+    gallery.innerHTML=list.map(function(p,i){
+      var multi=p.images&&p.images.length>1;
+      var dots=multi?'<div class="dots">'+p.images.map(function(_,d){return '<i class="'+(d===0?'on':'')+'" data-i="'+d+'"></i>';}).join('')+'</div>':'';
+      var arrows=multi?'<button class="nav-arrow prev" data-dir="-1">‹</button><button class="nav-arrow next" data-dir="1">›</button>':'';
+      return '<div class="proj" data-idx="'+i+'">'+
+        '<div class="slider"><div class="slides">'+slideHTML(p)+'</div>'+arrows+dots+'</div>'+
+        '<div class="proj-body"><h3>'+p.title+'</h3>'+
+          '<div class="proj-tags"><span class="tag">'+p.tech+'</span><span class="tag field">'+p.field+'</span></div>'+
+          '<p class="proj-desc">'+p.desc+'</p>'+
+          '<div class="proj-actions">'+
+            (p.link&&p.link!=='#'?'<a class="mini-btn open" href="'+p.link+'" target="_blank">▶ Ochish</a>':'')+
+            '<a class="mini-btn contact" href="'+TELEGRAM+'" target="_blank">✈️ Bog\'lanish</a>'+
+          '</div></div></div>';
+    }).join('');
+    bindSliders();
+  }
+  window.renderGallery=render;
+  window.setProjects=function(arr){PROJECTS=arr;render();};
+  function bindSliders(){
+    [].forEach.call(gallery.querySelectorAll('.proj'),function(card){
+      var slidesEl=card.querySelector('.slides');var pos=0;
+      var total=slidesEl.children.length;
+      var dots=card.querySelectorAll('.dots i');
+      function go(n){pos=(n+total)%total;slidesEl.style.transform='translateX(-'+(pos*100)+'%)';
+        dots.forEach(function(d,di){d.classList.toggle('on',di===pos);});}
+      card.querySelectorAll('.nav-arrow').forEach(function(a){a.onclick=function(e){e.preventDefault();go(pos+ +a.dataset.dir);};});
+      dots.forEach(function(d){d.onclick=function(){go(+d.dataset.i);};});
+    });
+  }
+  render();
+
+  /* vosita kartasi bosilsa -> galereyaga o'tib filtrlash */
+  [].forEach.call(document.querySelectorAll('.card[data-cat]'),function(card){
+    card.onclick=function(){setFilter(card.dataset.cat);
+      document.getElementById('galereya').scrollIntoView({behavior:'smooth'});};
+  });
+
+  /* nav + reveal + stats */
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>20);});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  /* ===== KEYBOARD LOGO ===== */
+  var actx=null,soundOn=true;
+  function ensureCtx(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}
+  function clickSound(down){if(!soundOn)return;ensureCtx();var t=actx.currentTime,dur=down?0.06:0.04;
+    var buf=actx.createBuffer(1,actx.sampleRate*dur,actx.sampleRate),data=buf.getChannelData(0);
+    for(var i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,3);
+    var src=actx.createBufferSource();src.buffer=buf;var bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=down?1700:2600;bp.Q.value=.8;
+    var g=actx.createGain();g.gain.setValueAtTime(down?.45:.25,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    src.connect(bp).connect(g).connect(actx.destination);src.start(t);src.stop(t+dur);
+    var o=actx.createOscillator(),og=actx.createGain();o.type='triangle';o.frequency.setValueAtTime(down?180:240,t);
+    og.gain.setValueAtTime(.1,t);og.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(og).connect(actx.destination);o.start(t);o.stop(t+.05);}
+  var rowSplit=document.getElementById('rowSplit'),rowMerged=document.getElementById('rowMerged');
+  var splitKeys=[].slice.call(rowSplit.querySelectorAll('.key')),mergedKey=rowMerged.querySelector('.key');
+  var merged=false,animating=false,byKey={};splitKeys.forEach(function(k){byKey[k.dataset.key]=k;});
+  function press(el){if(!el)return;el.classList.add('active');clickSound(true);}
+  function release(el){if(!el)return;el.classList.remove('active');}
+  function toggleMerge(){if(animating)return;animating=true;clickSound(true);
+    if(!merged){merged=true;rowSplit.classList.add('collapsing');
+      setTimeout(function(){rowSplit.hidden=true;rowSplit.classList.remove('collapsing');rowMerged.hidden=false;
+        mergedKey.classList.add('appear');setTimeout(function(){mergedKey.classList.remove('appear');animating=false;},520);},260);
+    }else{merged=false;rowMerged.hidden=true;rowSplit.hidden=false;rowSplit.classList.add('collapsing');
+      requestAnimationFrame(function(){requestAnimationFrame(function(){rowSplit.classList.remove('collapsing');});});
+      setTimeout(function(){animating=false;},380);}}
+  function bindPointer(el){var isEnter=el.dataset.key==='enter';
+    el.addEventListener('pointerdown',function(e){e.preventDefault();if(isEnter){toggleMerge();return;}press(el);});
+    el.addEventListener('pointerup',function(){if(!isEnter)release(el);});
+    el.addEventListener('pointerleave',function(){if(!isEnter)release(el);});}
+  splitKeys.forEach(bindPointer);bindPointer(mergedKey);
+  var kmap={c:'c',t:'t',r:'r',l:'l'};
+  addEventListener('keydown',function(e){if(e.repeat)return;var k=e.key.toLowerCase();
+    if(e.key==='Enter'){toggleMerge();return;}if(kmap[k]&&!merged)press(byKey[kmap[k]]);});
+  addEventListener('keyup',function(e){var k=e.key.toLowerCase();if(kmap[k]&&!merged)release(byKey[kmap[k]]);});
+  splitKeys.forEach(function(k,i){k.style.opacity='0';
+    setTimeout(function(){k.style.transition='opacity .3s, transform .1s ease-out, box-shadow .1s ease-out';k.style.opacity='1';
+      k.classList.add('active');setTimeout(function(){k.classList.remove('active');},130);},400+i*220);});
+</script>
+
+<!-- Firestore'dan loyihalarni yuklash (sozlanmagan bo'lsa, namunalar qoladi) -->
+<script type="module">
+  try{
+    const m = await import('./firebase-init.js');
+    if(m.configured){
+      const snap = await m.getDocs(m.query(m.collection(m.db,'projects'), m.orderBy('created','desc')));
+      if(!snap.empty && window.setProjects){
+        window.setProjects(snap.docs.map(d=>d.data()));
+      }
+    }
+  }catch(e){ console.log('Firebase yuklanmadi — namuna loyihalar ko\'rsatilmoqda.'); }
+</script>
+</body>
+</html>
